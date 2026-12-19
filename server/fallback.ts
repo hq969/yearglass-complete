@@ -10,8 +10,8 @@ import type {
   YearPlan,
   YearStory,
 } from "../src/types";
-import { computeMonthlySignals, MONTH_FULL_NAMES } from "../src/lib/metrics";
-import { auditAndSanitizeStory, filterPublicPayload } from "./privacy";
+import { computeMonthlySignals, MONTH_FULL_NAMES } from "../src/lib/metrics.js";
+import { auditAndSanitizeStory, filterPublicPayload } from "./privacy.js";
 
 /**
  * Honest, deterministic evidence-grounded Demo Mode engine.

@@ -11,7 +11,7 @@ import type {
   YearPlan,
   YearStory,
 } from "../src/types";
-import { auditAndSanitizeStory, filterPublicPayload } from "./privacy";
+import { auditAndSanitizeStory, filterPublicPayload } from "./privacy.js";
 
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
 const FALLBACK_MODEL = "gemini-3.5-flash-lite";

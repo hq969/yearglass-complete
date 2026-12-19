@@ -8,14 +8,14 @@ import {
   geminiChallengeInsight,
   geminiGeneratePlan,
   geminiGenerateStory,
-} from "./gemini";
+} from "./gemini.js";
 import {
   fallbackAnalyzeYear,
   fallbackAskYear,
   fallbackChallengeInsight,
   fallbackGeneratePlan,
   fallbackGenerateStory,
-} from "./fallback";
+} from "./fallback.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
