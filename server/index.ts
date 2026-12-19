@@ -231,16 +231,20 @@ app.post("/api/story", async (req, res) => {
   }
 });
 
-// Serve production build if dist exists
-const distPath = path.resolve(__dirname, "../dist");
-if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
-  app.get("/{*splat}", (_req, res) => {
-    res.sendFile(path.join(distPath, "index.html"));
+// Serve production build locally when not running as a Vercel serverless function
+if (!process.env.VERCEL) {
+  const distPath = path.resolve(__dirname, "../dist");
+  if (fs.existsSync(distPath)) {
+    app.use(express.static(distPath));
+    app.get("/{*splat}", (_req, res) => {
+      res.sendFile(path.join(distPath, "index.html"));
+    });
+  }
+
+  const PORT = Number(process.env.PORT) || 8787;
+  app.listen(PORT, () => {
+    console.log(`Yearglass API server running at http://localhost:${PORT}`);
   });
 }
 
-const PORT = Number(process.env.PORT) || 8787;
-app.listen(PORT, () => {
-  console.log(`Yearglass API server running at http://localhost:${PORT}`);
-});
+export default app;
